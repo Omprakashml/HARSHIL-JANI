@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Harshil Jani | Python & Django Developer</title>
+
+    <meta name="description"
+        content="Harshil Jani - IT Engineering Student, Python & Django Developer and Full-Stack Development Enthusiast.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: #f8fafc;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 70px 7%;
+            background:
+                radial-gradient(circle at 80% 20%, #dbeafe 0%, transparent 30%),
+                linear-gradient(135deg, #eff6ff, #ffffff);
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 8vw, 78px);
+            line-height: 1.05;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero h2 {
+            font-size: clamp(20px, 3vw, 30px);
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            color: #64748b;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid #2563eb;
+            color: #2563eb;
+        }
+
+        .btn-outline:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* GENERAL */
+        section {
+            padding: 80px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #64748b;
+        }
+
+        /* ABOUT */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            color: #475569;
+            font-size: 17px;
+        }
+
+        /* SKILLS */
+        .skills {
+            background: #f1f5f9;
+        }
+
+        .skills-container {
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .skill {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            font-weight: 600;
+            color: #334155;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-4px);
+            border-color: #60a5fa;
+            color: #2563eb;
+        }
+
+        /* EDUCATION */
+        .education {
+            background: white;
+        }
+
+        .timeline {
+            max-width: 850px;
+            margin: auto;
+            position: relative;
+            border-left: 3px solid #2563eb;
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -40px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            background: #2563eb;
+            border-radius: 50%;
+            border: 4px solid #dbeafe;
+        }
+
+        .timeline-item h3 {
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .date {
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .timeline-item p {
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* PROJECTS */
+        .projects {
+            background: #f1f5f9;
+        }
+
+        .project-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.10);
+            border-color: #93c5fd;
+        }
+
+        .project-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .tech {
+            display: inline-block;
+            margin-top: 15px;
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* EXPERIENCE */
+        .experience {
+            background: white;
+        }
+
+        .experience-grid {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .experience-card {
+            padding: 30px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .experience-card h3 {
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .experience-card .company {
+            color: #2563eb;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .experience-card p {
+            color: #64748b;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        .contact .section-title h2 {
+            color: white;
+        }
+
+        .contact .section-title p {
+            color: #94a3b8;
+        }
+
+        .contact-info {
+            max-width: 700px;
+            margin: auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact-item {
+            background: #1e293b;
+            padding: 14px 20px;
+            border-radius: 8px;
+            color: #cbd5e1;
+        }
+
+        .contact-item:hover {
+            color: #60a5fa;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #020617;
+            color: #64748b;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+            nav {
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .hero {
+                padding: 60px 5%;
+                min-height: 85vh;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero h2 {
+                font-size: 21px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">HJ.</div>
+
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                👋 Welcome to my portfolio
+            </div>
+
+            <h1>
+                Harshil <span>Jani</span>
+            </h1>
+
+            <h2>
+                IT Engineering Student | Python & Django Developer
+            </h2>
+
+            <p>
+                I am an IT engineering student at Parul University with a strong
+                interest in Python, Django, web development, and software
+                problem-solving. I enjoy building practical applications and
+                continuously improving my development skills.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#projects" class="btn btn-primary">
+                    View My Projects
+                </a>
+
+                <a href="#contact" class="btn btn-outline">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+
+        <div class="section-title">
+            <h2>About Me</h2>
+            <p>A little bit about my journey</p>
+        </div>
+
+        <div class="about-content">
+
+            <p>
+                I am currently pursuing my 7th semester of Information Technology
+                Engineering at Parul University. My primary interests include
+                Python, Django, full-stack web development, databases, and
+                software problem-solving.
+            </p>
+
+            <br>
+
+            <p>
+                I completed my Diploma in Information Technology from Sigma
+                Institute of Engineering with a CGPA of 8.42 after securing
+                92 percentile in SSC.
+            </p>
+
+            <br>
+
+            <p>
+                Through academic projects and internships, I have gained
+                practical exposure to front-end and back-end development.
+                I am passionate about creating useful applications and
+                looking for opportunities where I can contribute, learn,
+                and grow as a software developer.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+    <section class="skills" id="skills">
+
+        <div class="section-title">
+            <h2>Technical Skills</h2>
+            <p>Technologies and tools I work with</p>
+        </div>
+
+        <div class="skills-container">
+
+            <div class="skill">Python</div>
+            <div class="skill">Django</div>
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">SQL</div>
+            <div class="skill">Excel</div>
+            <div class="skill">Machine Learning</div>
+            <div class="skill">Frontend Development</div>
+            <div class="skill">Backend Development</div>
+            <div class="skill">Full-Stack Development</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EDUCATION -->
+    <section class="education" id="education">
+
+        <div class="section-title">
+            <h2>Education</h2>
+            <p>My academic journey</p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+
+                <span class="date">Current</span>
+
+                <h3>
+                    Bachelor of Technology / Engineering -
+                    Information Technology
+                </h3>
+
+                <p>
+                    Parul University
+                </p>
+
+                <p>
+                    Currently pursuing 7th semester.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <span class="date">Completed</span>
+
+                <h3>
+                    Diploma in Information Technology
+                </h3>
+
+                <p>
+                    Sigma Institute of Engineering
+                </p>
+
+                <p>
+                    CGPA: <strong>8.42</strong>
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <span class="date">SSC</span>
+
+                <h3>
+                    Secondary School Certificate
+                </h3>
+
+                <p>
+                    Secured <strong>92 percentile</strong>.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+
+        <div class="section-title">
+
+            <h2>Projects</h2>
+
+            <p>
+                Some of the projects I have worked on
+            </p>
+
+        </div>
+
+
+        <div class="project-grid">
+
+
+            <!-- PROJECT 1 -->
+            <div class="project-card">
+
+                <div class="project-icon">🚀</div>
+
+                <h3>True Hire</h3>
+
+                <p>
+                    A real-time company problem-solving and employee hiring
+                    mechanism developed as my final-year degree project.
+                    The project focuses on connecting company requirements
+                    with suitable candidates through a practical hiring
+                    mechanism.
+                </p>
+
+                <span class="tech">
+                    Full-Stack Development
+                </span>
+
+            </div>
+
+
+            <!-- PROJECT 2 -->
+            <div class="project-card">
+
+                <div class="project-icon">🏥</div>
+
+                <h3>Hospital Management System</h3>
+
+                <p>
+                    A diploma final-year project designed to manage
+                    hospital-related information and streamline basic
+                    hospital management operations.
+                </p>
+
+                <span class="tech">
+                    Web Development
+                </span>
+
+            </div>
+
+
+            <!-- PROJECT 3 -->
+            <div class="project-card">
+
+                <div class="project-icon">⭕</div>
+
+                <h3>Tic Tac Toe</h3>
+
+                <p>
+                    A simple interactive Tic Tac Toe game developed to
+                    practice programming logic, user interaction, and
+                    application development.
+                </p>
+
+                <span class="tech">
+                    Programming
+                </span>
+
+            </div>
+
+
+            <!-- PROJECT 4 -->
+            <div class="project-card">
+
+                <div class="project-icon">🧮</div>
+
+                <h3>Digital Calculator</h3>
+
+                <p>
+                    A digital calculator application created to practice
+                    programming fundamentals, calculations, interface
+                    design, and user interaction.
+                </p>
+
+                <span class="tech">
+                    Web Development
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXPERIENCE -->
+    <section class="experience" id="experience">
+
+        <div class="section-title">
+
+            <h2>Internship Experience</h2>
+
+            <p>
+                Practical industry experience
+            </p>
+
+        </div>
+
+
+        <div class="experience-grid">
+
+
+            <div class="experience-card">
+
+                <h3>Front-End Development Intern</h3>
+
+                <div class="company">
+                    Akshar Technology
+                </div>
+
+                <p>
+                    Gained practical experience in front-end development
+                    using HTML, CSS, and JavaScript. Worked on building
+                    and improving web interfaces while developing a
+                    stronger understanding of modern web development.
+                </p>
+
+            </div>
+
+
+            <div class="experience-card">
+
+                <h3>Python & Django Intern</h3>
+
+                <div class="company">
+                    Uro Websoft Solutions
+                </div>
+
+                <p>
+                    Worked with Python and Django and gained practical
+                    experience in backend development. Strengthened my
+                    understanding of web application development,
+                    backend logic, and frontend-backend integration.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+
+        <div class="section-title">
+
+            <h2>Let's Connect</h2>
+
+            <p>
+                Feel free to reach out for opportunities, collaborations,
+                or professional discussions.
+            </p>
+
+        </div>
+
+
+        <div class="contact-info">
+
+            <a
+                class="contact-item"
+                href="mailto:Harshiljani2005@gmail.com">
+                📧 Email
+            </a>
+
+            <a
+                class="contact-item"
+                href="tel:+918511018448">
+                📱 Phone
+            </a>
+
+            <a
+                class="contact-item"
+                href="https://www.linkedin.com/"
+                target="_blank">
+                💼 LinkedIn
+            </a>
+
+            <a
+                class="contact-item"
+                href="https://www.instagram.com/harshil_jani_/"
+                target="_blank">
+                📸 Instagram
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 Harshil Jani. Built with HTML & CSS.
+        </p>
+
+    </footer>
+
+
+</body>
+</html>
